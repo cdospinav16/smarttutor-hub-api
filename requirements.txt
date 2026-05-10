@@ -1,0 +1,12 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+langchain==0.1.4
+langchain-openai==0.0.5
+openai==1.10.0
+chromadb==0.4.22
+python-dotenv==1.0.0
+pypdf==3.17.4
+langchain-community==0.0.17
+python-multipart==0.0.6
+pytest==7.4.4
+httpx==0.26.0
