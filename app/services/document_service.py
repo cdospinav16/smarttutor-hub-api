@@ -3,16 +3,16 @@ from datetime import datetime
 from typing import List, Tuple
 
 from langchain_community.document_loaders import PyPDFLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain_openai import OpenAIEmbeddings
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from app.config import Config
 from app.services.chroma_service import ChromaService
+from app.ai.providers import get_embedding_model
 
 
 class DocumentService:
     def __init__(self):
-        self.embeddings = OpenAIEmbeddings(model=Config.EMBEDDING_MODEL)
+        self.embeddings = get_embedding_model()
         self.chroma_service = ChromaService()
         self.text_splitter = RecursiveCharacterTextSplitter(
             chunk_size=Config.CHUNK_SIZE,

@@ -1,12 +1,12 @@
 from typing import List, Tuple
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
 from app.services.chroma_service import ChromaService
+from app.ai.providers import get_embedding_model, get_llm_model
 
 
 class RAGService:
     def __init__(self):
-        self.embeddings = OpenAIEmbeddings(model="text-embedding-3-small")
-        self.llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+        self.embeddings = get_embedding_model()
+        self.llm = get_llm_model()
         self.chroma_service = ChromaService()
 
     def retrieve_context(self, question: str, top_k: int = 4) -> Tuple[List[str], List[float]]:
